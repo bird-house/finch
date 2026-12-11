@@ -42,3 +42,4 @@ dependencies:
   - xsdba >=0.7.0,<0.8.0   # remember to match xsdba version in pyproject.toml as well
   # Temporary fixes
   - fastprogress <1.1  # FIXME: Temporary fix following https://github.com/intake/intake-esm/pull/773. Remove when intake-esm is updated in xscen.
+  - polars-runtime-compat  # FIXME: Required for development server compatibility
