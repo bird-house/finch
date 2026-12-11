@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import xarray as xr
 from anyascii import anyascii
-from pandas.api.types import is_numeric_dtype  # noqa
+from pandas.api.types import is_numeric_dtype
 from pywps.app.exceptions import ProcessError
 
 from . import wpsio
@@ -23,7 +23,11 @@ from .utils import (
     write_log,
     zip_files,
 )
-from .wps_base import FinchProcess, FinchProgressBar, convert_xclim_inputs_to_pywps
+from .wps_base import (
+    FinchProcess,
+    FinchProgressBar,
+    convert_xclim_inputs_to_pywps,
+)
 
 LOGGER = logging.getLogger("PYWPS")
 
@@ -44,7 +48,11 @@ class XclimIndicatorBase(FinchProcess):
                 "Use the `make_xclim_indicator_process` function instead."
             )
 
-        outputs = [wpsio.output_netcdf_zip, wpsio.output_log, wpsio.output_metalink]
+        outputs = [
+            wpsio.output_netcdf_zip,
+            wpsio.output_log,
+            wpsio.output_metalink,
+        ]
 
         inputs, varnames = convert_xclim_inputs_to_pywps(
             self.xci.parameters, self.xci.identifier
@@ -70,7 +78,11 @@ class XclimIndicatorBase(FinchProcess):
             store_supported=True,
         )
 
-        self.status_percentage_steps = {"start": 5, "convert_to_csv": 90, "done": 99}
+        self.status_percentage_steps = {
+            "start": 5,
+            "convert_to_csv": 90,
+            "done": 99,
+        }
 
     def _handler(self, request, response):
         convert_to_csv = single_input_or_none(request.inputs, "output_format") == "csv"
@@ -91,7 +103,8 @@ class XclimIndicatorBase(FinchProcess):
 
         if not all(n_files == len(v) for v in nc_inputs.values()):
             raise ProcessError(
-                f"The count of all netcdf input variables must be equal: {', '.join(nc_inputs)}."
+                "The count of all netcdf input variables must be equal: "
+                f"{', '.join(nc_inputs)}."
             )
 
         def _log(message, percentage):
@@ -182,7 +195,11 @@ class XclimIndicatorBase(FinchProcess):
 def _make_unique_drs_filename(
     ds: xr.Dataset, existing_names: list[str], output_name: str | None = None
 ):
-    """Generate a drs filename: avoid overwriting files by adding a dash and a number to the filename."""
+    """
+    Generate a drs filename.
+
+    Avoid overwriting files by adding a dash and a number to the filename.
+    """
     if output_name is not None:
         filename = f"{output_name}.nc"
     else:

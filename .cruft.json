@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/bird-house/cookiecutter-birdhouse",
-  "commit": "922010402e88056af494b5d5f20faf9aad97a023",
+  "commit": "24fbce0379f610ef7dbb977eeaed9ee87c0550cd",
   "skip": [
     "finch/processes/wps_say_hello.py",
     "tests/test_wps_hello.py",
@@ -17,6 +17,7 @@
       "full_name": "David Huard",
       "email": "huard.david@ouranos.ca",
       "github_username": "bird-house",
+      "orcid_id": "N/A",
       "project_name": "Finch",
       "project_slug": "finch",
       "project_repo_name": "finch",
@@ -26,14 +27,14 @@
       "open_source_license": "Apache Software License 2.0",
       "http_port": "5000",
       "use_pytest": "y",
-      "use_black": "n",
       "create_author_file": "y",
+      "generated_with_cruft": "y",
       "_copy_without_render": [
         "{{cookiecutter.project_slug}}/templates/*.cfg"
       ],
-      "__gh_slug": "bird-house/finch",
+      "__gh_slug": "https://github.com/bird-house/finch",
       "_template": "https://github.com/bird-house/cookiecutter-birdhouse",
-      "_commit": "922010402e88056af494b5d5f20faf9aad97a023"
+      "_commit": "24fbce0379f610ef7dbb977eeaed9ee87c0550cd"
     }
   },
   "checkout": null

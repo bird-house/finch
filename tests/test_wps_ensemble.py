@@ -5,10 +5,10 @@ from pathlib import Path
 import geojson
 import numpy as np
 import pytest
+from _utils import execute_process, wps_literal_input
 from pywps.app.exceptions import ProcessError
 from xarray import open_dataset
 
-from _utils import execute_process, wps_literal_input
 from finch.processes import ensemble_utils
 
 mock_filenames = [
@@ -48,17 +48,18 @@ def test_ensemble_min_members(client):
 
         # --- when ---
         outputs = execute_process(client, identifier, inputs)
-        outputs
         assert len(outputs) == 1
 
         # assert Path(outputs[0]).stem.startswith("testens_45_500_73_000_ssp245_ssp585")
         ds = open_dataset(outputs[0])
         for vv in ds.data_vars:
             if min_members > 29:
-                # 29 members in the test dataset, so if min_members > 29, all values should be NaN
+                # 29 members in the test dataset, so if min_members > 29,
+                # all values should be NaN
                 assert ds[vv].isnull().all()
             else:
-                # 29 members in the test dataset, so if min_members <= 29, we should have some non-NaN values
+                # 29 members in the test dataset, so if min_members <= 29,
+                # we should have some non-NaN values
                 assert not ds[vv].isnull().all()
 
 
@@ -167,7 +168,10 @@ def test_ensemble_temporal_avg_fail(client):
 
     with pytest.raises(
         ProcessError,
-        match="NoApplicableCode: Process error: Finch failed with input dataset has insufficient number of years to apply temporal averaging",
+        match=(
+            "NoApplicableCode: Process error: Finch failed with input dataset "
+            "has insufficient number of years to apply temporal averaging"
+        ),
     ):
         # --- given ---
         identifier = "ensemble_bbox_tn_mean"
@@ -989,6 +993,6 @@ def test_ensemble_invalid_parameters(client):
         execute_process(client, identifier, inputs)
 
     inputs.pop(-1)
-    identifier = "ensemble_grid_point_cwd"  # dataset doesnt have PR
+    identifier = "ensemble_grid_point_cwd"  # dataset doesn't have PR
     with pytest.raises(ProcessError, match="InvalidParameterValue"):
         execute_process(client, identifier, inputs)

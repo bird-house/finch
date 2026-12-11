@@ -6,15 +6,18 @@ Changelog
     `Unreleased <https://github.com/bird-house/finch>`_ (latest)
     ------------------------------------------------------------
 
-    * No changes.
+    Contributors:
+
+    Changes
+    ^^^^^^^
+    * No change.
 
 .. _changes_0.14.0:
 
-`v0.14.0 <https://github.com/bird-house/finch/tree/0.14.0>`_ (2026-10-14)
--------------------------------------------------------------------------
+`v0.14.0 <https://github.com/bird-house/finch/tree/v0.14.0>`_ (2026-10-14)
+--------------------------------------------------------------------------
 
-* Adjust dynamic default location of ``.custom.cfg`` and ``pywps.pid`` files, with optional ``FINCH_WORKDIR``
-  environment variable override.
+* Adjust dynamic default location of ``.custom.cfg`` and ``pywps.pid`` files, with optional ``FINCH_WORKDIR`` environment variable override.
 * Exposed a new input parameter ``min_members`` for ensemble processes, allowing users to specify the minimum number of ensemble members required for calculations.
   This allows users to ensure that results are only produced when a sufficient number of members are available, enhancing the reliability of the output.
 * Base image for ``Dockerfile`` changed from ``condaforge/mambaforge`` to ``condaforge/miniforge3``.
@@ -34,23 +37,23 @@ Changelog
 
 .. _changes_0.13.2:
 
-v0.13.2 (2025-06-05)
---------------------
+`v0.13.2 <https://github.com/bird-house/finch/tree/v0.13.2>`_ (2025-06-05)
+--------------------------------------------------------------------------
 
 * Allow calculations of 30-year averages on ensemble processes
 * Synchronized dependencies for ``xclim`` and ``xscen``, placed pins on ``numcodecs`` to prevent issues with ``zarr`` and ``dask``.
 
 .. _changes_0.13.1:
 
-v0.13.1 (2025-02-13)
---------------------
+`v0.13.1 <https://github.com/bird-house/finch/tree/v0.13.1>`_ (2025-02-13)
+--------------------------------------------------------------------------
 
 * Allowed for the use of four (4) emissions scenarios in the ``ensemble_percentiles`` process.
 
 .. _changes_0.13.0:
 
-v0.13.0 (2025-01-20)
---------------------
+`v0.13.0 <https://github.com/bird-house/finch/tree/v0.13.0>`_ (2025-01-20)
+--------------------------------------------------------------------------
 
 * Added support for Birdhouse Helper Bot (for bumping versions).
 * CI Actions and Python dependencies are now pinned to commit hashes.
@@ -73,8 +76,8 @@ v0.13.0 (2025-01-20)
 
 .. _changes_0.12.1:
 
-v0.12.1 (2024-06-25)
---------------------
+`v0.12.1 <https://github.com/bird-house/finch/tree/v0.12.1>`_ (2024-06-25)
+--------------------------------------------------------------------------
 
 * Replaced ``unidecode`` with ``anyascii`` due to a licensing issue.
 * Synchronized some dependencies across build systems.
@@ -82,8 +85,8 @@ v0.12.1 (2024-06-25)
 
 .. _changes_0.12.0:
 
-v0.12.0 (2024-03-25)
---------------------
+`v0.12.0 <https://github.com/bird-house/finch/tree/v0.12.0>`_ (2024-03-25)
+--------------------------------------------------------------------------
 
 * Renamed the installed package from ``finch`` to ``birdhouse-finch``.
 * First release of the ``birdhouse-finch`` package on PyPI.
@@ -99,16 +102,16 @@ v0.12.0 (2024-03-25)
 
 .. _changes_0.11.4:
 
-v0.11.4 (2023-12-20)
---------------------
+`v0.11.4 <https://github.com/bird-house/finch/tree/v0.11.4>`_ (2023-12-20)
+--------------------------------------------------------------------------
 
 * Fixed a bug that occurred when fixing a broken cftime-index with newer ``cftime`` versions.
 * Placed pins on xarray and pandas to prevent future errors from changes to frequency codes.
 
 .. _changes_0.11.3:
 
-v0.11.3 (2023-08-23)
---------------------
+`v0.11.3 <https://github.com/bird-house/finch/tree/v0.11.3>`_ (2023-08-23)
+--------------------------------------------------------------------------
 
 * Updated ReadTheDocs to use the new mambaforge version (``2022.9``).
 * Addressed calls in GitHub Action usage that were emitting warnings.
@@ -122,8 +125,8 @@ v0.11.3 (2023-08-23)
 
 .. _changes_0.11.2:
 
-v0.11.2 (2023-07-27)
---------------------
+`v0.11.2 <https://github.com/bird-house/finch/tree/v0.11.2>`_ (2023-07-27)
+--------------------------------------------------------------------------
 
 * Added a Docker-based testing suite to the GitHub Workflows.
 * Added a wider range of Python versions to test against in the GitHub Workflows.
@@ -136,8 +139,8 @@ v0.11.2 (2023-07-27)
 
 .. _changes_0.11.1:
 
-v0.11.1 (2023-06-19)
---------------------
+`v0.11.1 <https://github.com/bird-house/finch/tree/v0.11.1>`_ (2023-06-19)
+--------------------------------------------------------------------------
 
 * Update to xclim 0.43.0.
 * Added xclim yml module support:
@@ -148,8 +151,8 @@ v0.11.1 (2023-06-19)
 
 .. _changes_0.11.0:
 
-v0.11.0 (2023-06-13)
---------------------
+`v0.11.0 <https://github.com/bird-house/finch/tree/v0.11.0>`_ (2023-06-13)
+--------------------------------------------------------------------------
 
 * Fixed iter_local when depth > 0 to avoid all files to be considered twice
 * Revised documentation configuration on ReadTheDocs to leverage Anaconda (Mambaforge)
@@ -158,8 +161,8 @@ v0.11.0 (2023-06-13)
 
 .. _changes_0.10.0:
 
-v0.10.0 (2022-11-04)
---------------------
+`v0.10.0 <https://github.com/bird-house/finch/tree/v0.10.0>`_ (2022-11-04)
+--------------------------------------------------------------------------
 
 * Generalize ensemble datasets configuration.
     - Datasets usable by ensemble processes are now specified through a YAML file which is pointed to in the configuration.
@@ -173,22 +176,22 @@ v0.10.0 (2022-11-04)
 
 .. _changes_0.9.2:
 
-v0.9.2 (2022-07-19)
--------------------
+`v0.9.2 <https://github.com/bird-house/finch/tree/v0.9.2>`_ (2022-07-19)
+------------------------------------------------------------------------
 
 * Fix Finch unable to startup in the Docker image.
 
 .. _changes_0.9.1:
 
-v0.9.1 (2022-07-07)
--------------------
+`v0.9.1 <https://github.com/bird-house/finch/tree/v0.9.1>`_ (2022-07-07)
+------------------------------------------------------------------------
 
 * Avoid using a broken version of ``libarchive`` in the Docker image.
 
 .. _changes_0.9.0:
 
-v0.9.0 (2022-07-06)
--------------------
+`v0.9.0 <https://github.com/bird-house/finch/tree/v0.9.0>`_ (2022-07-06)
+------------------------------------------------------------------------
 
 * Fix use of ``output_name``, add ``output_format`` to xclim indicators.
 * Change all outputs to use ``output`` as the main output field name (instead of ``output_netcdf``).
@@ -201,16 +204,16 @@ v0.9.0 (2022-07-06)
 
 .. _changes_0.8.3:
 
-v0.8.3 (2022-04-21)
--------------------
+`v0.8.3 <https://github.com/bird-house/finch/tree/v0.8.3>`_ (2022-04-21)
+------------------------------------------------------------------------
 
 * Preserve RCP dimension in ensemble processes, even when only RCP is selected.
 * Pin ``dask`` and ``distributed`` at ``2022.1.0``, see https://github.com/Ouranosinc/PAVICS-e2e-workflow-tests/issues/100
 
 .. _changes_0.8.2:
 
-v0.8.2 (2022-02-07)
--------------------
+`v0.8.2 <https://github.com/bird-house/finch/tree/v0.8.2>`_ (2022-02-07)
+------------------------------------------------------------------------
 
 * Add ``geoseries_to_netcdf`` process, converting a geojson (like a OGC-API request) to a CF-compliant netCDF.
 * Add ``output_name`` argument to most processes (excepted subsetting and averaging processes), to control the name (or prefix) of the output file.
@@ -219,8 +222,8 @@ v0.8.2 (2022-02-07)
 
 .. _changes_0.8.0:
 
-v0.8.0 (2022-01-13)
--------------------
+`v0.8.0 <https://github.com/bird-house/finch/tree/v0.8.0>`_ (2022-01-13)
+------------------------------------------------------------------------
 
 * Add ``hourly_to_daily`` process, converting hourly data to daily data using a reduction operation (sum, mean, max, min).
 * Upgrade to clisops 0.8.0 to accelerate spatial averages over regions.
@@ -233,15 +236,15 @@ Notes
 
 .. _changes_0.7.7:
 
-v0.7.7 (2021-11-16)
--------------------
+`v0.7.7 <https://github.com/bird-house/finch/tree/v0.7.7>`_ (2021-11-16)
+------------------------------------------------------------------------
 
 * Fix Sentry SDK initialization error
 
 .. _changes_0.7.6:
 
-v0.7.6 (2021-11-16)
--------------------
+`v0.7.6 <https://github.com/bird-house/finch/tree/v0.7.6>`_ (2021-11-16)
+------------------------------------------------------------------------
 
 * Update to xclim 0.31
 * Added ``SENTRY_ENV`` configuration
@@ -251,8 +254,8 @@ v0.7.6 (2021-11-16)
 
 .. _changes_0.7.5:
 
-v0.7.5 (2021-09-07)
--------------------
+`v0.7.5 <https://github.com/bird-house/finch/tree/v0.7.5>`_ (2021-09-07)
+------------------------------------------------------------------------
 
 * Update to xclim 0.27.0
 * Added ``empirical_quantile_mapping`` process calling ``xclim.sdba.EmpiricalQuantileMapping``.
@@ -260,8 +263,8 @@ v0.7.5 (2021-09-07)
 
 .. _changes_0.7.4:
 
-v0.7.4 (2021-05-04)
--------------------
+`v0.7.4 <https://github.com/bird-house/finch/tree/v0.7.4>`_ (2021-05-04)
+------------------------------------------------------------------------
 
 * Update to xclim 0.26.0.
 * Default metadata attributes are given through configuration, instead of being hardcoded.
@@ -270,8 +273,8 @@ v0.7.4 (2021-05-04)
 
 .. _changes_0.7.3:
 
-v0.7.3 (2021-04-13)
--------------------
+`v0.7.3 <https://github.com/bird-house/finch/tree/v0.7.3>`_ (2021-04-13)
+------------------------------------------------------------------------
 
 * Workaround for clisops shutting down logging
 * More flexible chunking
@@ -280,23 +283,23 @@ v0.7.3 (2021-04-13)
 
 .. _changes_0.7.2:
 
-v0.7.2 (2021-04-01)
--------------------
+`v0.7.2 <https://github.com/bird-house/finch/tree/v0.7.2>`_ (2021-04-01)
+------------------------------------------------------------------------
 
 * Add ``data_validation`` and ``cf_compliance`` arguments for ensemble xclim processes.
 
 .. _changes_0.7.1:
 
-v0.7.1 (2021-03-25)
--------------------
+`v0.7.1 <https://github.com/bird-house/finch/tree/v0.7.1>`_ (2021-03-25)
+------------------------------------------------------------------------
 
 * Add ``data_validation`` and ``cf_compliance`` arguments for xclim processes.
 * Skip ``data_validation`` checks for the BCCAQv2HeatWave process.
 
 .. _changes_0.7.0:
 
-v0.7.0 (2021-03-15)
--------------------
+`v0.7.0 <https://github.com/bird-house/finch/tree/v0.7.0>`_ (2021-03-15)
+------------------------------------------------------------------------
 
 * Add new process averaging gridded fields over a polygon using xESMF
 * Update to xclim 0.24, allowing for considerable simplification of the indicator process building mechanism
@@ -304,8 +307,8 @@ v0.7.0 (2021-03-15)
 
 .. _changes_0.6.1:
 
-v0.6.1 (2021-01-26)
--------------------
+`v0.6.1 <https://github.com/bird-house/finch/tree/v0.6.1>`_ (2021-01-26)
+------------------------------------------------------------------------
 
 * Add partial support for xclim 0.23 with new indicators
 * Add support for land indicators
@@ -316,8 +319,8 @@ v0.6.1 (2021-01-26)
 
 .. _changes_0.6.0:
 
-v0.6.0 (2021-01-12)
--------------------
+`v0.6.0 <https://github.com/bird-house/finch/tree/v0.6.0>`_ (2021-01-12)
+------------------------------------------------------------------------
 
 * fix to chunk regions of subsetted files
 * use ``cruft`` to propagate changes from the birdhouse cookiecutter
@@ -329,8 +332,8 @@ v0.6.0 (2021-01-12)
 
 .. _changes_0.5.2:
 
-v0.5.2 (2020-03-25)
--------------------
+`v0.5.2 <https://github.com/bird-house/finch/tree/v0.5.2>`_ (2020-03-25)
+------------------------------------------------------------------------
 
 * fix to remove realization coordinate from ensembles
 * added chunk datasets for local files also
@@ -338,23 +341,23 @@ v0.5.2 (2020-03-25)
 
 .. _changes_0.5.1:
 
-v0.5.1 (2020-03-18)
--------------------
+`v0.5.1 <https://github.com/bird-house/finch/tree/v0.5.1>`_ (2020-03-18)
+------------------------------------------------------------------------
 
 * fix local bccaqv2 files filtering
 
 .. _changes_0.5.0:
 
-v0.5.0 (2020-03-18)
--------------------
+`v0.5.0 <https://github.com/bird-house/finch/tree/v0.5.0>`_ (2020-03-18)
+------------------------------------------------------------------------
 
 * update xclim to 0.15.0
 * add french translation of processes abstract and descriptions
 
 .. _changes_0.4.1:
 
-v0.4.1 (2020-03-12)
--------------------
+`v0.4.1 <https://github.com/bird-house/finch/tree/v0.4.1>`_ (2020-03-12)
+------------------------------------------------------------------------
 
 * fix #103 (drs_filename) add defaults when ``project_id`` is unknown
 * drs_filenames: use dash instead of underscores in variable names
@@ -362,8 +365,8 @@ v0.4.1 (2020-03-12)
 
 .. _changes_0.4.0:
 
-v0.4.0 (2020-03-10)
--------------------
+`v0.4.0 <https://github.com/bird-house/finch/tree/v0.4.0>`_ (2020-03-10)
+------------------------------------------------------------------------
 
 * Add ensembles processes
 * Allow ensemble process to specify which models are included
@@ -378,8 +381,8 @@ v0.4.0 (2020-03-10)
 
 .. _changes_0.3.1:
 
-v0.3.1 (2020-01-17)
--------------------
+`v0.3.1 <https://github.com/bird-house/finch/tree/v0.3.1>`_ (2020-01-17)
+------------------------------------------------------------------------
 
 * Extract common inputs and outputs to ``wpsio.py``
 * Speed up CSV creation
@@ -395,15 +398,15 @@ v0.3.1 (2020-01-17)
 
 .. _changes_0.2.7:
 
-v0.2.7 (2019-12-09)
--------------------
+`v0.2.7 <https://github.com/bird-house/finch/tree/v0.2.7>`_ (2019-12-09)
+------------------------------------------------------------------------
 
 * Fix for segmentation fault in libnetcdf (pin version to 4.6.2 until a fix is released)
 
 .. _changes_0.2.6:
 
-v0.2.6 (2019-12-04)
--------------------
+`v0.2.6 <https://github.com/bird-house/finch/tree/v0.2.6>`_ (2019-12-04)
+------------------------------------------------------------------------
 
 * Notebooks are tested by Travis-CI
 * Bug fix
@@ -412,16 +415,16 @@ v0.2.6 (2019-12-04)
 
 .. _changes_0.2.5:
 
-v0.2.5 (2019-10-03)
--------------------
+`v0.2.5 <https://github.com/bird-house/finch/tree/v0.2.5>`_ (2019-10-03)
+------------------------------------------------------------------------
 
 * Add test for DAP input to subsetting
 * Update notebook to run on the Jenkins test suite
 
 .. _changes_0.2.3:
 
-v0.2.3 (2019-05-27)
--------------------
+`v0.2.3 <https://github.com/bird-house/finch/tree/v0.2.3>`_ (2019-05-27)
+------------------------------------------------------------------------
 
 * Allow creating CSV output
 * Keep global attributes when computing indices
@@ -430,17 +433,17 @@ v0.2.3 (2019-05-27)
 
 .. _changes_0.2.1:
 
-v0.2.1 (2019-05-06)
--------------------
+`v0.2.1 <https://github.com/bird-house/finch/tree/v0.2.1>`_ (2019-05-06)
+------------------------------------------------------------------------
 
 * Require Python>=3.6
 * Fix percentages in status update
 * Improve logging
 
-.. _changes_0.2.0:
+.. _changes_0.2:
 
-v0.2 (2019-05-02)
------------------
+`v0.2 <https://github.com/bird-house/finch/tree/v0.2>`_ (2019-05-02)
+--------------------------------------------------------------------
 
 * Added subset_gridpoint process
 * Support DAP links
@@ -451,9 +454,9 @@ v0.2 (2019-05-02)
 * Include Dockerfile
 * Use processes instead of threads
 
-.. _changes_0.1.0:
+.. _changes_0.1:
 
-v0.1.0 (2018-11-15)
--------------------
+`v0.1 <https://github.com/bird-house/finch/tree/v0.1>`_ (2018-11-15)
+-------------------------------------------------------------------
 
 * First release.

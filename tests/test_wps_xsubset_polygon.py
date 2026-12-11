@@ -1,6 +1,5 @@
 import geojson
 import xarray as xr
-
 from _utils import execute_process, shapefile_zip, wps_input_file, wps_literal_input
 
 poly = {

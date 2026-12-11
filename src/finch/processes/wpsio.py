@@ -37,8 +37,9 @@ def copy_io(io: PywpsInput | PywpsOutput, **kwargs) -> PywpsInput | PywpsOutput:
 start_date = LiteralInput(
     "start_date",
     "Initial date",
-    abstract="Initial date for temporal subsetting. Can be expressed as year (%Y), year-month (%Y-%m) or "
-    "year-month-day(%Y-%m-%d). Defaults to first day in file.",
+    abstract="Initial date for temporal subsetting. "
+    "Can be expressed as year (%Y), year-month (%Y-%m) or year-month-day(%Y-%m-%d). "
+    "Defaults to first day in file.",
     data_type="string",
     default=None,
     min_occurs=0,
@@ -48,8 +49,9 @@ start_date = LiteralInput(
 end_date = LiteralInput(
     "end_date",
     "Final date",
-    abstract="Final date for temporal subsetting. Can be expressed as year (%Y), year-month (%Y-%m) or "
-    "year-month-day(%Y-%m-%d). Defaults to last day in file.",
+    abstract="Final date for temporal subsetting. "
+    "Can be expressed as year (%Y), year-month (%Y-%m) or year-month-day(%Y-%m-%d). "
+    "Defaults to last day in file.",
     data_type="string",
     default=None,
     min_occurs=0,
@@ -59,7 +61,8 @@ end_date = LiteralInput(
 lon = LiteralInput(
     "lon",
     "Longitude",
-    abstract="Longitude coordinate. Accepts a comma separated list of floats for multiple grid cells.",
+    abstract="Longitude coordinate. "
+    "Accepts a comma separated list of floats for multiple grid cells.",
     data_type="string",
     min_occurs=1,
     max_occurs=100,
@@ -68,7 +71,8 @@ lon = LiteralInput(
 lat = LiteralInput(
     "lat",
     "Latitude",
-    abstract="Latitude coordinate. Accepts a comma separated list of floats for multiple grid cells.",
+    abstract="Latitude coordinate. "
+    "Accepts a comma separated list of floats for multiple grid cells.",
     data_type="string",
     min_occurs=1,
     max_occurs=100,
@@ -113,7 +117,8 @@ lat1 = LiteralInput(
 average = LiteralInput(
     "average",
     "Perform spatial average.",
-    abstract="Whether to average over spatial dimensions or not. Averaging is done before the ensemble percentiles.",
+    abstract="Whether to average over spatial dimensions or not. "
+    "Averaging is done before the ensemble percentiles.",
     data_type="boolean",
     default=False,
     min_occurs=0,
@@ -122,9 +127,10 @@ average = LiteralInput(
 temporal_average = LiteralInput(
     "temporal_average",
     "Perform temporal average.",
-    abstract="Whether to create 30 year averages. Output will be a time series of 30-year averages, starting from the \
-    first year ending in '1' within the selected date range. Each period spans 30 years and advances in 10-year steps \
-    (e.g., 1951–1980, 1961–1990, ..).",
+    abstract="Whether to create 30 year averages. Output will be a time series "
+    "of 30-year averages, starting from the first year ending in '1' within the "
+    "selected date range. Each period spans 30 years and advances in 10-year steps"
+    "(e.g., 1951–1980, 1961–1990, ..).",
     data_type="boolean",
     default=False,
     min_occurs=0,
@@ -133,8 +139,8 @@ temporal_average = LiteralInput(
 min_members = LiteralInput(
     "min_members",
     "Minimum number of members",
-    abstract="Minimum number of members required to compute the ensemble percentiles. \
-    If the number of members is lower than this value, the output will be missing.",
+    abstract="Minimum number of members required to compute the ensemble percentiles. "
+    "If the number of members is lower than this value, the output will be missing.",
     data_type="integer",
     default=1,
     min_occurs=0,
@@ -175,9 +181,7 @@ def get_ensemble_inputs(novar=False):
         min_occurs=0,
         max_occurs=4,
         allowed_values=list(
-            set(
-                chain(*[d.allowed_values["scenario"] for d in datasets_config.values()])
-            )
+            set(chain(*[d.allowed_values["scenario"] for d in datasets_config.values()]))
         ),
     )
 
@@ -185,9 +189,10 @@ def get_ensemble_inputs(novar=False):
         "models",
         "Models to include in ensemble",
         abstract=(
-            "When calculating the ensemble, include only these models. Allowed values depend on the dataset chosen. "
-            "By default, all models are used ('all'), taking the first realization of each. "
-            "Special sub-lists are also available :"
+            "When calculating the ensemble, include only these models. "
+            "Allowed values depend on the dataset chosen. "
+            "By default, all models are used, taking the first realization of each. "
+            "Special sub-lists are also available:"
         )
         + ", ".join(
             [
@@ -203,9 +208,7 @@ def get_ensemble_inputs(novar=False):
         + list(
             set(
                 list(
-                    chain(
-                        *[d.allowed_values["model"] for d in datasets_config.values()]
-                    )
+                    chain(*[d.allowed_values["model"] for d in datasets_config.values()])
                 )
                 + list(chain(*[d.model_lists.keys() for d in datasets_config.values()]))
             )
@@ -217,7 +220,10 @@ def get_ensemble_inputs(novar=False):
     variable = LiteralInput(
         "variable",
         "NetCDF Variable",
-        abstract="Name of the variable in the NetCDF file. Allowed values depend on the dataset.",
+        abstract=(
+            "Name of the variable in the NetCDF file. "
+            "Allowed values depend on the dataset."
+        ),
         data_type="string",
         default=None,
         min_occurs=0,
@@ -225,10 +231,7 @@ def get_ensemble_inputs(novar=False):
             set(
                 list(
                     chain(
-                        *[
-                            d.allowed_values["variable"]
-                            for d in datasets_config.values()
-                        ]
+                        *[d.allowed_values["variable"] for d in datasets_config.values()]
                     )
                 )
             )
@@ -286,7 +289,8 @@ missing_options = ComplexInput(
 cf_compliance = LiteralInput(
     "cf_compliance",
     "Strictness level for CF-compliance input checks.",
-    abstract="Whether to log, warn or raise when inputs have non-CF-compliant attributes.",
+    abstract="Whether to log, warn, or raise when inputs "
+    "have non-CF-compliant attributes.",
     data_type="string",
     default=OPTIONS[CF_COMPLIANCE],
     allowed_values=["log", "warn", "raise"],
@@ -308,7 +312,8 @@ data_validation = LiteralInput(
 output_format_netcdf_csv = LiteralInput(
     "output_format",
     "Output format choice",
-    abstract="Choose in which format you want to receive the result. CSV actually means a zip file of two csv files.",
+    abstract="Choose in which format you want to receive the result. "
+    "CSV actually means a zip file of two csv files.",
     data_type="string",
     allowed_values=["netcdf", "csv"],
     default="netcdf",
@@ -377,15 +382,17 @@ output_name = LiteralInput(
 
 output_prefix = copy_io(
     output_name,
-    abstract="Prefix of the output filename, defaults to the dataset name and the identifier of the process.",
+    abstract="Prefix of the output filename, defaults to the dataset "
+    "name and the identifier of the process.",
 )
 
 csv_precision = LiteralInput(
     "csv_precision",
     "Number of decimal places to round to in the CSV output.",
     abstract=(
-        "Only valid if output_format is CSV. If not set, all decimal places of a 64 bit "
-        "floating precision number are printed. If negative, rounds before the decimal point."
+        "Only valid if output_format is CSV. "
+        "If not set, all decimal places of a 64 bit floating precision number are "
+        "printed. If negative, rounds before the decimal point."
     ),
     data_type="integer",
     min_occurs=0,

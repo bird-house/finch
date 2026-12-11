@@ -16,7 +16,7 @@ Building the docs
 
 First install an environment with conda/mamba and finch within it.
 
-.. code-block:: shell
+.. code-block:: console
 
    $ mamba env create -f environment.yml
    $ mamba activate finch
@@ -24,7 +24,7 @@ First install an environment with conda/mamba and finch within it.
 
 Run the Sphinx docs generator:
 
-.. code-block:: shell
+.. code-block:: console
 
    $ make docs
 
@@ -37,7 +37,7 @@ Run tests using pytest_.
 
 First install an environment with conda/mamba and finch within it.
 
-.. code-block:: shell
+.. code-block:: console
 
    $ mamba env create -f environment.yml
    $ mamba activate finch
@@ -45,21 +45,21 @@ First install an environment with conda/mamba and finch within it.
 
 Run quick tests (skip slow and online):
 
-.. code-block:: shell
+.. code-block:: console
 
    $ pytest -m 'not slow and not online'"
 
 Run all tests:
 
-.. code-block:: shell
+.. code-block:: console
 
    $ pytest
 
 Check code formatting compliance:
 
-.. code-block:: shell
+.. code-block:: console
 
-   $ pre-commit run --all-files
+   $ prek run --all-files
 
 .. _pytest: https://docs.pytest.org/en/latest/
 
@@ -68,11 +68,17 @@ Run tests the lazy way
 
 Do the same as above using the ``Makefile``.
 
-.. code-block:: shell
+.. code-block:: console
 
    $ make test
    $ make test-all
    $ make lint
+
+or, alternatively:
+
+.. code-block:: console
+
+    $ tox
 
 Updating the Conda environment
 ------------------------------
@@ -96,16 +102,19 @@ Preparing Finch releases
 
 In order to prepare a new release version of finch, perform the following steps in a new branch:
 
-#. Update ``CHANGES.rst`` with the release notes for the next version.
-#. Run `$ bump-my-version bump { patch | minor | major }` to update the version numbers.
-#. Run `$ bump-my-version bump release` to create a new release commit.
-#. Push your changes to GitHub.
-#. Open a Pull Request with an appropriate title and description (e.g. "Prepare release v1.2.3").
-#. Wait for the CI workflows to complete.
-#. Merge the Pull Request into the ``main`` branch.
-#. Tag the commit with the new version number:
+* Make sure all code changes have been committed and pushed to `main` (including an entry in CHANGELOG.rst).
+* Create a new branch and Pull Request (`prepare-release-vX.Y.Z`).
+* Update ``CHANGELOG.rst`` with the release notes for the next version.
+* Dry run: ``bump-my-version bump major|minor|patch|build --dry-run --verbose``
+* Do it for real: ``bump-my-version bump major|minor|patch``
+* Prepare release version: ``bump-my-version bump release``
+* Push it: ``git push``
+* Merge your Pull Request to `main`.
+* Tag the last commit on `main`:
     - Run `$ git tag -a v1.2.3 -m "Release v1.2.3"`.
     - Push the tag to GitHub with `$ git push origin v1.2.3`.
-#. Create a new release on GitHub using the newly tagged commit with the same version number as the tag:
+* GitHub Workflow automation should then prepare a deployment to Docker Hub and to `TestPyPI`.
+* Create a new release on GitHub using the newly tagged commit with the same version number as the tag:
     - The release title should be the same as the tag name.
-    - The release description should be the same as the release notes in ``CHANGES.rst``.
+    - The release description should be the same as the release notes in ``CHANGELOG.rst``.
+* Once the version has been published, the next deployment will then be to the official `PyPI`.

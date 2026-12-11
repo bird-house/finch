@@ -33,7 +33,8 @@ group_args = dict(
     group=LiteralInput(
         "group",
         "Grouping attribute",
-        abstract="The usual grouping name as xarray understands it. Ex: `time.month` or `time`.",
+        abstract="The usual grouping name as xarray understands it. "
+        "e.g. `time.month` or `time`.",
         data_type="string",
         default="time",
         min_occurs=0,
@@ -53,7 +54,8 @@ adjust_args = dict(
     interp=LiteralInput(
         "interp",
         "Quantile interpolation",
-        abstract="Interpolation method to determine the quantile correction factor to apply. ",
+        abstract="Interpolation method to determine the "
+        "quantile correction factor to apply.",
         data_type="string",
         default="nearest",
         allowed_values=["nearest", "linear", "cubic"],
@@ -62,7 +64,8 @@ adjust_args = dict(
     extrapolation=LiteralInput(
         "extrapolation",
         "Extrapolation method",
-        abstract="Method used to extrapolate quantile adjustment factors beyond the computed quantiles.",
+        abstract="Method used to extrapolate "
+        "quantile adjustment factors beyond the computed quantiles.",
         data_type="string",
         default="constant",
         allowed_values=["constant", "nan"],
@@ -81,7 +84,8 @@ resources = dict(
     hist=ComplexInput(
         "hist",
         "Historical simulation",
-        abstract="Historical simulation netCDF resource overlapping the reference dataset.",
+        abstract="Historical simulation netCDF resource "
+        "overlapping the reference dataset.",
         max_occurs=1,
         supported_formats=[FORMATS.NETCDF, FORMATS.DODS],
     ),
@@ -119,7 +123,8 @@ class EmpiricalQuantileMappingProcess(FinchProcess):
                 LiteralInput(
                     "nquantiles",
                     "Number of quantile bins",
-                    abstract="The number of quantiles to use. Two endpoints at 1e-6 and 1 - 1e-6 will be added.",
+                    abstract="The number of quantiles to use. "
+                    "Two endpoints at 1e-6 and 1 - 1e-6 will be added.",
                     data_type="integer",
                     default=20,
                     min_occurs=0,
@@ -127,7 +132,8 @@ class EmpiricalQuantileMappingProcess(FinchProcess):
                 LiteralInput(
                     "kind",
                     "Kind of adjustment (+, *)",
-                    abstract="Use * for multiplicative adjustment, or + for additive adjustement.",
+                    abstract="Use * for multiplicative adjustment, or "
+                    "+ for additive adjustment.",
                     data_type="string",
                     default=ADDITIVE,
                     allowed_values=[ADDITIVE, MULTIPLICATIVE],
@@ -142,8 +148,9 @@ class EmpiricalQuantileMappingProcess(FinchProcess):
             identifier="empirical_quantile_mapping",
             title="Empirical Quantile Mapping bias-adjustment",
             version="0.1",
-            abstract="Adjustment factors are computed between the quantiles of `ref` and `sim`."
-            "Values of `sim` are matched to the corresponding quantiles of `hist` and corrected accordingly.",
+            abstract="Adjustment factors are computed between the quantiles of "
+            "`ref` and `sim`. Values of `sim` are matched to the corresponding "
+            "quantiles of `hist` and corrected accordingly.",
             inputs=inputs,
             outputs=common_outputs,
             status_supported=True,

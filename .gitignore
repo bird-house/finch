@@ -61,6 +61,7 @@ pip-delete-this-directory.txt
 .hypothesis
 .pytest_cache
 .tox
+coverage.lcov
 coverage.xml
 coverage
 htmlcov
@@ -83,6 +84,8 @@ bootstrap.py
 
 # sphinx
 docs/build/
+docs/source/apidoc/finch*.rst
+docs/source/apidoc/modules.rst
 docs/source/output-sanitize.cfg
 docs/source/references.bib
 

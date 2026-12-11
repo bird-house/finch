@@ -14,31 +14,29 @@ For example change the hostname (*demo.org*) and logging level:
 
 .. code-block:: console
 
-   $ cd finch
-   $ cp etc/sample-custom.cfg .custom.cfg
-   # edit your options
-   $ vim .custom.cfg
-   $ cat .custom.cfg
+    $ cd finch
+    $ vim etc/custom.cfg
+    $ cat etc/custom.cfg
 
 .. code-block:: ini
 
-   [server]
-   url = http://demo.org:5000/wps
-   outputurl = http://demo.org:5000/outputs
+    [server]
+    url = http://demo.org:5000/wps
+    outputurl = http://demo.org:5000/outputs
 
-   [logging]
-   level = DEBUG
+    [logging]
+    level = DEBUG
 
 Start the service with your custom configuration:
 
 .. code-block:: console
 
-   # start the service with this configuration
-   $ finch start -c .custom.cfg
+    # start the service with this configuration
+    $ finch start -c .custom.cfg
 
 .. note::
 
-    By default, a ``.custom.cfg`` file is created under the repository root in developpement mode, that is
+    By default, a ``.custom.cfg`` file is created under the repository root in development mode, that is
     if using `finch` installed as editable package. When installed as distribution package, the ``.custom.cfg``
     file is created under working directory. This is to avoid file write permission errors against installed
     locations. You may set your environment with variable ``FINCH_WORKDIR`` to adjust this location as desired.

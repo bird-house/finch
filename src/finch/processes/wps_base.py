@@ -1,7 +1,7 @@
 # noqa: D100
 import io
 import logging
-from inspect import _empty as empty_default  # noqa
+from inspect import _empty as empty_default
 from typing import Any
 
 import pywps.exceptions
@@ -49,8 +49,9 @@ class FinchProcess(Process):
         )
         self.handler = self._handler_wrapper
         self.response = None
-        # A dict containing a step description and the percentage at the strat of this step
-        # Each process should overwrite this, and the values are used in `processes.utils.write_log`
+        # dict containing a step description and the percentage at the start of this step
+        # Each process should overwrite this, and the values are used in:
+        # `processes.utils.write_log`
         self.status_percentage_steps: dict[str, int] = {}
 
     def _handler_wrapper(self, request, response):
@@ -86,7 +87,12 @@ class FinchProgressBar(ProgressBar):
     """Finch ProgressBar."""
 
     def __init__(
-        self, logging_function, start_percentage=0, end_percentage=100, *args, **kwargs
+        self,
+        logging_function,
+        start_percentage=0,
+        end_percentage=100,
+        *args,
+        **kwargs,
     ):
         super().__init__(*args, **kwargs)
         # In rare cases writing to stdout causes bugs on binder
@@ -105,13 +111,12 @@ class FinchProgressBar(ProgressBar):
         self._logging_function(msg, real_frac * 100)
 
 
-def make_xclim_indicator_process(
-    xci, class_name_suffix: str, base_class
-) -> FinchProcess:
+def make_xclim_indicator_process(xci, class_name_suffix: str, base_class) -> FinchProcess:
     """
     Create a WPS Process subclass from an xclim `Indicator` class instance.
 
-    Adds translations for title and abstract properties of the process and its inputs and outputs.
+    Adds translations for title and abstract properties of the process
+    and its inputs and outputs.
 
     Parameters
     ----------
@@ -154,10 +159,11 @@ def convert_xclim_inputs_to_pywps(
     r"""
     Convert xclim indicators properties to pywps inputs.
 
-    If parse_percentiles is True, percentile variables (\*_per) are dropped and replaced by
-    a "percentile" input (a float) with a default taken from constants.
+    If parse_percentiles is True, percentile variables (\*_per) are dropped and
+    replaced by a "percentile" input (a float) with a default taken from constants.
     """
-    # Ideally this would be based on the Parameters docstring section rather than name conventions.
+    # Ideally this would be based on the Parameters docstring section
+    # rather than name conventions.
     inputs = []
     var_names = []
     # Mapping from xclim's InputKind to data_type
@@ -174,7 +180,8 @@ def convert_xclim_inputs_to_pywps(
 
     if parse_percentiles and parent is None:
         raise ValueError(
-            "The indicator identifier must be passed through `parent` if `parse_percentiles=True`."
+            "The indicator identifier must be passed through `parent` "
+            "if `parse_percentiles=True`."
         )
 
     for name, attrs in params.items():
@@ -188,7 +195,8 @@ def convert_xclim_inputs_to_pywps(
                 LiteralInput(
                     f"perc_{var_name}",
                     title=f"{var_name} percentile",
-                    abstract=f"Which percentile to compute and use as threshold for variable {var_name}.",
+                    abstract="Which percentile to compute and use as threshold for "
+                    f"variable {var_name}.",
                     data_type="integer",
                     min_occurs=0,
                     max_occurs=1,
@@ -211,7 +219,10 @@ def convert_xclim_inputs_to_pywps(
             # FIXME : Error in xclim 0.52 and 0.53 for frost_free_spell_max_length
             if default is not None and choices is not None and default not in choices:
                 LOGGER.error(
-                    "Indicator %s has incorrect choices for parameter %s : default %s not in %s",
+                    (
+                        "Indicator %s has incorrect choices for "
+                        "parameter %s : default %s not in %s"
+                    ),
                     parent,
                     name,
                     default,
@@ -257,7 +268,8 @@ def make_freq(  # noqa: D103
         )
     except pywps.exceptions.InvalidParameterValue as err:
         raise NotImplementedError(
-            f"Finch can't parse frequency argument: {name=}, {default=}, {abstract=}, {allowed=}"
+            "Finch can't parse frequency argument: "
+            f"{name=}, {default=}, {abstract=}, {allowed=}"
         ) from err
 
 
@@ -266,7 +278,7 @@ def make_nc_input(name):  # noqa: D103
     return ComplexInput(
         name,
         "Resource",
-        abstract="NetCDF Files or archive (tar/zip) containing netCDF files. " + desc,
+        abstract=f"NetCDF Files or archive (tar/zip) containing netCDF files. {desc}",
         metadata=[Metadata("Info")],
         min_occurs=1,
         max_occurs=10000,
