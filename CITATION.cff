@@ -1,0 +1,22 @@
+# This CITATION.cff file was generated with cffinit and templated with cookiecutter.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: "1.2.0"
+title: "Finch"
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: "software"
+authors:
+  - given-names: 'David'
+    family-names: 'Huard'
+    email: 'huard.david@ouranos.ca'
+contact:
+  - given-names: 'David'
+    family-names: 'Huard'
+    email: 'huard.david@ouranos.ca'
+repository-code: "https://github.com/bird-house/finch"
+# doi: "ADD-THIS-INFORMATION-LATER/zenodo.XYZ"
+abstract: "A Web Processing Service for Climate Indicators."
+license: "Apache-2.0"
+version: "0.14.0"

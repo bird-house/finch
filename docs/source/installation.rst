@@ -12,13 +12,13 @@ Install from PyPI
 
 .. note::
 
-   As of Winter 2024, `finch` is available as a PyPI-based package for testing and evaluation purposes. For a production server, we recommend deploying Finch as a Docker service.
+    As of Winter 2024, `finch` is available as a PyPI-based package for testing and evaluation purposes. For a production server, we recommend deploying Finch as a Docker service.
 
 To install the latest release from PyPI:
 
 .. code-block:: console
 
-   $ python -m pip install birdhouse-finch
+    $ python -m pip install birdhouse-finch
 
 Install from Docker
 -------------------
@@ -27,7 +27,7 @@ The easiest way to deploy Finch is to use the Docker image. The Docker image is 
 
 .. code-block:: console
 
-   $ docker pull birdhouse/finch:latest
+    $ docker pull birdhouse/finch:latest
 
 Development Installation (GitHub)
 ---------------------------------
@@ -36,28 +36,27 @@ Check out code from the Finch GitHub repo and start the installation:
 
 .. code-block:: console
 
-   $ git clone https://github.com/bird-house/finch.git
-   $ cd finch
+    $ git clone https://github.com/bird-house/finch.git
+    $ cd finch
 
 Create Conda environment named `finch` (including the development and documentation dependencies):
 
 .. code-block:: console
 
-   $ conda env create -f environment.yml
-   $ conda activate finch
+    $ conda env create -f environment.yml
+    $ conda activate finch
 
 Install `finch` app:
 
 .. code-block:: console
 
-   $ python -m pip install -e .
-   OR
-   $ make install
-
+    $ python -m pip install -e .
+    # or
+    $ make install
 
 Install from Conda
 ------------------
 
 .. note::
 
-   There are no plans to make `finch` available on conda-forge.
+    There are currently no plans to make `finch` available on conda-forge.

@@ -1,7 +1,8 @@
 .. include:: ../../README.rst
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
+   :caption: Table of Contents
 
    installation
    deploying
@@ -15,6 +16,17 @@
    processes
    authors
    changelog
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Package Structure
+
+   apidoc/modules
+
+.. toctree::
+   :caption: GitHub Repository
+
+   bird-house/Finch <https://github.com/bird-house/finch>
 
 Indices and tables
 ==================
