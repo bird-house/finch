@@ -28,7 +28,7 @@ on:
       - environment-docs.yml
       - environment.yml
       - pyproject.toml
-      - test/*/*.py
+      - tests/**
       - tox.toml
       - src/finch/__version__.py
 

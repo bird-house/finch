@@ -119,7 +119,7 @@ $ pytest tests.test_finch
 Deploying
 ---------
 
-A reminder for the maintainers on how to deploya new version.
+A reminder for the maintainers on how to deploy a new version.
 
   * Make sure all code changes have been committed and pushed to `main` (including an entry in CHANGELOG.rst).
   * Create a new branch and Pull Request (`prepare-release-vX.Y.Z`).

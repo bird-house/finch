@@ -112,12 +112,13 @@ install-docs: install ## install dependencies needed for building the docs
 install-test: install ## install dependencies needed for standard testing
 	@python -m pip install --quiet --group test
 
-install-tox: install-tox ## install base dependencies needed for running tox
+install-tox: ## install base dependencies needed for running tox
 	@python -m pip install --quiet --group tox
 
 lint: install-lint ## check style
 	@echo "Running code style checks ..."
 	@bash -c 'python -m ruff check src/finch tests'
+	@bash -c 'python -m ruff format --check src/finch'
 	@bash -c 'python -m flake8 --config=.flake8 src/finch'
 	@bash -c 'python -m vulture src/finch tests'
 	@bash -c 'python -m deptry src/finch'

@@ -103,7 +103,8 @@ docs = [
   "sphinx-autobuild >=2024.4.16",
   "sphinx-click  >=6.2.0",
   "sphinx-codeautolink >=0.16.2",
-  "sphinx-copybutton >=0.5.2"
+  "sphinx-copybutton >=0.5.2",
+  "sphinxcontrib-bibtex >=2.6.0"
 ]
 test = [
   "coverage >=7.5.0",
@@ -179,7 +180,7 @@ replace = """\
 [[tool.bumpversion.files]]
 filename = "CITATION.cff"
 include_bumps = ["release"]
-search = "^version: \"[0-9]+\\.[0-9]+\\.[0-9]\""
+search = "^version: \"[0-9]+\\.[0-9]+\\.[0-9]+\""
 replace = "version: \"{new_version}\""
 regex = true
 
@@ -190,7 +191,7 @@ replace = "LABEL org.opencontainers.image.version=\"{new_version}\""
 
 [[tool.bumpversion.files]]
 filename = 'Dockerfile'
-search = "LABEL org.opencontainers.image.created=\"\\d4-\\d2-\\d2T\\d2:\\d2:\\d2Z\""
+search = "LABEL org.opencontainers.image.created=\"\\d{{4}}-\\d{{2}}-\\d{{2}}T\\d{{2}}:\\d{{2}}:\\d{{2}}Z\""
 replace = "LABEL org.opencontainers.image.created=\"{utcnow:%Y-%m-%dT%H:%M:%SZ}\""
 regex = true
 
@@ -291,7 +292,7 @@ exclude = [
   "Dockerfile",
   "docker-compose.yml",
   "docs/build",
-  "docs/source/_*",
+  "docs/source/_build",
   "docs/source/apidoc/modules.rst",
   "docs/source/apidoc/finch*.rst",
   "docs/source/notebooks/.ipynb_checkpoints",
@@ -383,6 +384,7 @@ select = [
   "E", # pycodestyle errors
   "FLY002", # static-join-to-fstring
   "G", # logging-format
+  "I", # import sorting
   "N", # naming conventions
   "PERF", # iterator performance
   "PTH", # pathlib
@@ -397,10 +399,10 @@ select = [
 check-typed-exception = true
 
 [tool.ruff.lint.isort]
-known-first-party = ["finch"]
+known-first-party = ["finch", "_common"]
 case-sensitive = true
 detect-same-package = false
-lines-after-imports = 2
+lines-after-imports = -1
 no-lines-before = ["future", "standard-library"]
 
 [tool.ruff.lint.mccabe]
