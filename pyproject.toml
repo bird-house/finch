@@ -229,7 +229,7 @@ values = [
 ]
 
 [tool.codespell]
-ignore-words-list = "astroid,thirdparty"
+ignore-words-list = "astroid,inout,thirdparty"
 
 [tool.coverage.paths]
 source = ["src/finch/", "*/site-packages/finch/"]
@@ -359,7 +359,7 @@ markers = [
 
 [tool.ruff]
 src = ["finch"]
-line-length = 150
+line-length = 90
 exclude = [
   ".eggs",
   ".git",

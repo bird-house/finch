@@ -97,7 +97,7 @@ def test_netcdf_file_list_to_csv_bad_hours():
 @pytest.mark.online
 def test_is_opendap_url():
     # This test uses online requests, and the servers are not as stable as hoped.
-    # We should record these requests so that the tests don't break when the servers are down.
+    # We should record these requests so that the tests don't break when servers are down.
 
     url = (
         "https://pavics.ouranos.ca/twitcher/ows/proxy/thredds/dodsC/"
@@ -161,7 +161,9 @@ def test_drs_filename_no_spaces():
 def test_drs_filename_cordex():
     ds = xr.open_dataset(test_data / "cordex_subset.nc")
     filename = drs_filename(ds)
-    expected = "tasmin_NAM-44_MPI-M-MPI-ESM-MR_rcp85_r1i1p1_UQAM-CRCM5_v1_day_20960101-20960409.nc"
+    expected = (
+        "tasmin_NAM-44_MPI-M-MPI-ESM-MR_rcp85_r1i1p1_UQAM-CRCM5_v1_day_20960101-20960409.nc"
+    )
     assert filename == expected
 
 

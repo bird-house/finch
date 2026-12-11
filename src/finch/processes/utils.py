@@ -23,7 +23,7 @@ import xclim
 import xclim.core.options as xclim_options
 import yaml
 from netCDF4 import num2date
-from pandas.api.types import is_numeric_dtype  # noqa
+from pandas.api.types import is_numeric_dtype
 from pywps import (
     FORMATS,
     BoundingBoxInput,
@@ -87,21 +87,23 @@ class DatasetConfiguration:
     path : str
         The path (or url) to the root directory where to search for the data.
     pattern : str
-        The pattern of the filenames. Must include at least : "variable", "scenario" and "model".
+        The pattern of the filenames.
+        Must include at least : "variable", "scenario" and "model".
         Patterns must be understandable by :py:func:`parse.parse`.
     local : bool
         Whether the path points to a local directory or a remote THREDDS catalog.
     depth : int
-        The depth to which search for files below the directory. < 0 will search recursively.
+        The depth to which search for files below the directory.
+        "< 0" will search recursively.
     suffix : str
         When the files are local, this is the suffix of the files.
     allowed_values : dict
         Mapping from field name to a list of allowed values.
-        Must include "scenario", "model" and "variable",
-        the latter defines which variable are available and thus which indicator can be used.
+        Must include "scenario", "model" and "variable", the latter defines
+        which variable are available and thus which indicator can be used.
     model_lists : dict
         A mapping from list name to a list of model names to provide special sub-lists.
-        The values can also be a tuple of (model name, realization numer),
+        The values can also be a tuple of (model name, realization number),
         in which case, pattern must include a "realization" field.
     """
 
@@ -196,11 +198,16 @@ def write_log(
 
 
 def get_attributes_from_config() -> dict[str, str | bool]:
-    """Get all explicitly passed metadata attributes from the config in section finch:metadata."""
+    """
+    Get attributes from config.
+
+    Get all explicitly passed metadata attributes from config in section finch:metadata.
+    """
     # Remove all "defaults", only keep explicitly-passed options
     # This works because we didn't define any defaults for this section.
-    # But will do strange things if any of the defaults have the same name as a passed field
-    # This is especially risky, since ALL environment variables are listed in the defaults...
+    # But will do strange things if any of the defaults have
+    # the same name as a passed field. This is especially risky
+    # since ALL environment variables are listed in the defaults...
     names = set(configuration.CONFIG["finch:metadata"].keys()) - set(
         configuration.CONFIG._defaults.keys()
     )
@@ -244,7 +251,8 @@ def compute_indices(  # noqa: D103
 
                     else:
                         raise KeyError(
-                            f"Variable name '{name}' not in data_vars {list(ds.data_vars)}"
+                            f"Variable name '{name}' not in "
+                            f"data_vars {list(ds.data_vars)}"
                         )
                 else:
                     # Get variable matching input parameter name.
@@ -294,7 +302,8 @@ def drs_filename(ds: xr.Dataset, variable: str | None = None):
     ds : xr.Dataset
         An xarray Dataset.
     variable : str, optional
-        Appropriate variable for filename, if not set (default), variable will be determined from the dataset variables.
+        Appropriate variable for filename.
+        If not set (default), variable will be determined from the dataset variables.
 
     Returns
     -------
@@ -308,7 +317,8 @@ def drs_filename(ds: xr.Dataset, variable: str | None = None):
 
     Notes
     -----
-    Copied and modified from https://github.com/bird-house/eggshell which doesn't have a release usable by finch.
+    Copied and modified from https://github.com/bird-house/eggshell
+    which doesn't have a release usable by finch.
 
     Based on the metadata in the resource.
     http://cmip-pcmdi.llnl.gov/cmip5/docs/cmip5_data_reference_syntax.pdf  # Dead link
@@ -322,7 +332,7 @@ def drs_filename(ds: xr.Dataset, variable: str | None = None):
     variable = variable.replace("_", "-")
 
     # CORDEX example: tas_EUR-11_ICHEC-EC-EARTH_historical_r3i1p1_DMI-HIRHAM5_v1_day
-    cordex_pattern = "{variable}_{domain}_{driving_model}_{experiment}_{ensemble}_{model}_{version}_{frequency}"
+    cordex_pattern = "{variable}_{domain}_{driving_model}_{experiment}_{ensemble}_{model}_{version}_{frequency}"  # noqa: E501
 
     # CMIP5 example: tas_MPI-ESM-LR_historical_r1i1p1
     cmip5_pattern = "{variable}_{model}_{experiment}_{ensemble}"
@@ -419,13 +429,18 @@ def try_opendap(
     try:
         # Try to open the dataset
         ds = xr.open_dataset(
-            path, chunks=chunks or None, decode_times=decode_times, engine="netcdf4"
+            path,
+            chunks=chunks or None,
+            decode_times=decode_times,
+            engine="netcdf4",
         )
     except NotImplementedError:
         if chunks == "auto":
-            # Some dtypes are not compatible with auto chunking (object, so unbounded strings)
+            # Some dtypes are not compatible with auto chunking
+            # (e.g. object, so unbounded strings)
             logging_function(
-                "xarray auto-chunking failed, opening with no chunks and inferring chunks ourselves."
+                "xarray auto-chunking failed, opening with no "
+                "chunks and inferring chunks ourselves."
             )
             chunks = None
             ds = xr.open_dataset(path, chunks=None, decode_times=decode_times)
@@ -459,7 +474,7 @@ def chunk_dataset(ds, max_size=1000000, chunk_dims=None):
     """
     Ensure the chunked size of a xarray.Dataset is below a certain size.
 
-    Cycle through the dimensions, divide the chunk size by 2 until criteria is met.
+    Cycle through the dimensions, divide the chunk size by two (2) until criteria is met.
     If chunk_dims is given, limits the chunking to those dimensions, if they are
     found in the dataset.
     """
@@ -472,8 +487,8 @@ def chunk_dataset(ds, max_size=1000000, chunk_dims=None):
     dims = set(ds.dims).intersection(chunk_dims or ds.dims)
     if not dims:
         msg = (
-            f"Provided dimension names for chunking ({chunk_dims}) were "
-            f"not found in dataset dims ({ds.dims}). No chunking was done."
+            f"Provided dimension names for chunking ({chunk_dims}) were not "
+            f"found in dataset dims ({ds.dims}). No chunking was done."
         )
         LOGGER.warning(msg)
         return chunks
@@ -513,7 +528,8 @@ def is_opendap_url(url):
     Check if a provided url is an OpenDAP url.
 
     The DAP Standard specifies that a specific tag must be included in the
-    Content-Description header of every request. This tag is one of: {"dods-dds", "dods-das", "dods-data", "dods-error"}
+    Content-Description header of every request.
+    This tag is one of: {"dods-dds", "dods-das", "dods-data", "dods-error"}
 
     So we can check if the header starts with `dods`.
 
@@ -556,7 +572,8 @@ def netcdf_file_list_to_csv(
     """
     Write csv files for a list of netcdf files.
 
-    Produces one csv file per calendar type, along with a metadata folder in the output_folder.
+    Produces one csv file per calendar type, along with
+    a metadata folder in the output_folder.
     """
     output_folder = Path(output_folder)
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -599,7 +616,7 @@ def netcdf_file_list_to_csv(
             df = dataset_to_dataframe(ds)
 
             if calendar not in concat_by_calendar:
-                # TODO: Why was this there? When we have a time axis, this makes the concat fail.
+                # TODO: Why was this there? When we have a time axis this makes the concat fail.  # noqa: E501
                 # if "lat" in df.index.names and "lon" in df.index.names:
                 #     df = df.reset_index(["lat", "lon"])
                 concat_by_calendar[calendar] = [df]
@@ -808,7 +825,11 @@ def fix_broken_time_index(ds: xr.Dataset):
 def dataset_to_netcdf(
     ds: xr.Dataset, output_path: Path | str, compression_level=0
 ) -> None:
-    """Write an :py:class:`xarray.Dataset` dataset to disk, optionally using compression."""
+    """
+    Dataset to NetCDF.
+
+    Write an :py:class:`xarray.Dataset` dataset to disk, optionally using compression.
+    """
     encoding = {}
 
     if "time" in ds.dims:
@@ -834,27 +855,29 @@ def update_history(
     **inputs_kws: xr.DataArray | xr.Dataset,
 ):
     r"""
-    Return a history string with the timestamped message and the combination of the history of all inputs.
+    Update history.
 
-    The new history entry is formatted as "[<timestamp>] <new_name>: <hist_str> - finch version : <finch version>."
+    Return a history string with the timestamped message and the combination of the
+    history of all inputs. The new history entry is formatted as:
+    "[<timestamp>] <new_name>: <hist_str> - finch version : <finch version>."
 
     Parameters
     ----------
     hist_str : str
-      The string describing what has been done on the data.
+        The string describing what has been done on the data.
     new_name : Optional[str]
-      The name of the newly created variable or dataset to prefix hist_msg.
-    \*inputs_list : Union[xr.DataArray, xr.Dataset]
-      The datasets or variables that were used to produce the new object.
-      Inputs given that way will be prefixed by their "name" attribute if available.
+        The name of the newly created variable or dataset to prefix hist_msg.
+    *inputs_list : Union[xr.DataArray, xr.Dataset]
+        The datasets or variables that were used to produce the new object.
+        Inputs given that way will be prefixed by their "name" attribute if available.
     **inputs_kws : Union[xr.DataArray, xr.Dataset]
-      Mapping from names to the datasets or variables that were used to produce the new object.
-      Inputs given that way will be prefixes by the passed name.
+        Mapping from names to the datasets or variables that were used to
+        produce the new object. Inputs given that way will be prefixes by the passed name.
 
     Returns
     -------
     str
-      The combine history of all inputs starting with `hist_str`.
+        The combine history of all inputs starting with `hist_str`.
 
     See Also
     --------

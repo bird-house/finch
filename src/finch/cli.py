@@ -106,7 +106,10 @@ def run_process_action(action: str | None = None):
             else:
                 from psutil import _pprint_secs
 
-                msg = f"pid={p.pid}, status={p.status()}, created={_pprint_secs(p.create_time())}"
+                msg = (
+                    f"pid={p.pid}, status={p.status()}, "
+                    f"created={_pprint_secs(p.create_time())}"
+                )
         if action == "stop":
             PID_FILE.unlink()
     except OSError:
@@ -163,9 +166,7 @@ def stop():
 
 
 @cli.command()
-@click.option(
-    "--config", "-c", metavar="PATH", help="path to pywps configuration file."
-)
+@click.option("--config", "-c", metavar="PATH", help="path to pywps configuration file.")
 @click.option(
     "--bind-host",
     "-b",
@@ -181,7 +182,10 @@ def stop():
     help="hostname in PyWPS configuration.",
 )
 @click.option(
-    "--port", metavar="PORT", default="5000", help="port in PyWPS configuration."
+    "--port",
+    metavar="PORT",
+    default="5000",
+    help="port in PyWPS configuration.",
 )
 @click.option(
     "--maxsingleinputsize",
@@ -218,9 +222,7 @@ def stop():
     help="database in PyWPS configuration",
 )
 @click.option("--outputurl", default="", help="base URL for file downloads")
-@click.option(
-    "--outputpath", default="", help="base directory where outputs are written"
-)
+@click.option("--outputpath", default="", help="base directory where outputs are written")
 def start(
     config,
     bind_host,

@@ -58,7 +58,8 @@ class HourlyToDailyProcess(FinchProcess):
             identifier="hourly_to_daily",
             version="0.1",
             title="Resample from hourly frequency to daily frequency.",
-            abstract="Take the mean, sum, minimum or maximum of hourly data over each day to compute daily values.",
+            abstract="Take the mean, sum, minimum or maximum of hourly data "
+            "over each day to compute daily values.",
             inputs=inputs,
             outputs=outputs,
             status_supported=True,

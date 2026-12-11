@@ -31,7 +31,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             ComplexInput(
                 "resource",
                 "Geospatial series",
-                abstract="Series of geographical features, or an url which requests such a series (ex: OGC-API)",
+                abstract="Series of geographical features, or an url "
+                "which requests such a series (ex: OGC-API)",
                 supported_formats=[FORMATS.GEOJSON],
                 min_occurs=1,
                 max_occurs=1,
@@ -39,7 +40,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             LiteralInput(
                 "index_dim",
                 "Index dimension",
-                abstract="Name of the column in the data to be converted into the index dimension.",
+                abstract="Name of the column in the data to be "
+                "converted into the index dimension.",
                 data_type="string",
                 min_occurs=1,
                 max_occurs=1,
@@ -49,7 +51,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
                 "Feature dimension",
                 abstract=(
                     "Name of a column in the data to be used as the coordinate and of "
-                    " the 'feature' dimension. Each geometry must be different along and only along this dimension."
+                    " the 'feature' dimension. Each geometry must be "
+                    "different along and only along this dimension."
                 ),
                 data_type="string",
                 default="",
@@ -59,7 +62,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             LiteralInput(
                 "squeeze",
                 "Squeeze variables",
-                abstract="Squeeze variables that are replicated along one of the dimensions.",
+                abstract="Squeeze variables that are replicated "
+                "along one of the dimensions.",
                 data_type="boolean",
                 default=False,
                 min_occurs=0,
@@ -68,7 +72,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             # LiteralInput(
             #     "grid_mapping",
             #     "Grid mapping",
-            #     abstract="Name of the grid mapping of the data, only longitude_latitude supported.",
+            #     abstract="Name of the grid mapping of the data, "
+            #     "only longitude_latitude supported.",
             #     data_type="string",
             #     default="longitude_latitude",
             #     min_occurs=0,
@@ -95,7 +100,7 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             title="Convert a geospatial series to a CF-compliant netCDF.",
             abstract=(
                 "Reshapes a geospatial series with a features dimensions and "
-                "converts into the netCDf format, following CF convetions."
+                "converts into the netCDf format, following CF conventions."
             ),
             inputs=inputs,
             outputs=outputs,
@@ -152,7 +157,8 @@ class GeoseriesToNetcdfProcess(FinchProcess):
             feat = _maybe_squeeze(ds[feat_dim], index_dim)
             if feat.ndim == 2:
                 raise ValueError(
-                    "'feat_dim' was given but it cannot be squeezed along the index dimension."
+                    "'feat_dim' was given but it cannot be "
+                    "squeezed along the index dimension."
                 )
             ds[feat_dim] = feat
             ds = ds.drop_vars("features").rename(features=feat_dim).set_coords(feat_dim)
@@ -207,7 +213,7 @@ def _maybe_cast(dataframe):
 
 def _maybe_squeeze(da, dim):
     if da.dtype == object:
-        # we can't use the fill method to handle NaNs, unsuported for objects
+        # we can't use the fill method to handle NaNs, unsupported for objects
         # we assume we are handling strings, with "" or np.NaN as invalid objects.
         can_squeeze = np.apply_along_axis(
             lambda arr: len(set(np.unique(arr)) - {""}) == 1,

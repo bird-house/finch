@@ -25,7 +25,8 @@ class XclimEnsemblePolygonBase(FinchProcess):
         """Create a WPS process from an xclim indicator class instance."""
         if self.xci is None:
             raise AttributeError(
-                "Use the `finch.processes.wps_base.make_xclim_indicator_process` function instead."
+                "Use the `finch.processes.wps_base.make_xclim_indicator_process` "
+                "function instead."
             )
 
         xci_inputs, _ = convert_xclim_inputs_to_pywps(
@@ -55,7 +56,11 @@ class XclimEnsemblePolygonBase(FinchProcess):
         )
 
         inputs.extend(
-            [wpsio.output_prefix, wpsio.output_format_netcdf_csv, wpsio.csv_precision]
+            [
+                wpsio.output_prefix,
+                wpsio.output_format_netcdf_csv,
+                wpsio.csv_precision,
+            ]
         )
 
         outputs = [wpsio.output_netcdf_zip, wpsio.output_log]
