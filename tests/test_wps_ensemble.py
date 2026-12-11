@@ -5,10 +5,10 @@ from pathlib import Path
 import geojson
 import numpy as np
 import pytest
+from _utils import execute_process, wps_literal_input
 from pywps.app.exceptions import ProcessError
 from xarray import open_dataset
 
-from _utils import execute_process, wps_literal_input
 from finch.processes import ensemble_utils
 
 mock_filenames = [
