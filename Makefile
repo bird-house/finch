@@ -119,9 +119,9 @@ lint: install-lint ## check style
 	@echo "Running code style checks ..."
 	@bash -c 'python -m ruff check src/finch tests'
 	@bash -c 'python -m flake8 --config=.flake8 src/finch'
-    @bash -c 'python -m vulture src/finch tests'
+	@bash -c 'python -m vulture src/finch tests'
 	@bash -c 'python -m deptry src/finch'
-	@bash -c 'python -m yamllint --config-file=.yamllint.yaml .'
+	@bash -c 'python -m yamllint --config-file=.yamllint.yaml src/finch'
 
 ## Testing targets:
 

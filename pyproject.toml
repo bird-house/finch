@@ -135,14 +135,6 @@ dev = [
 
 [tool]
 
-[tool.black]
-target-version = [
-  "py311",
-  "py312",
-  "py313",
-  "py314"
-]
-
 [tool.bumpversion]
 current_version = "0.14.0"
 commit = true
@@ -244,11 +236,13 @@ known_first_party = ["finch"]
 
 [tool.deptry.package_module_name_map]
 gunicorn = "gunicorn"
+netcdf4 = "netCDF4"
 psycopg = "psycopg"
 psycopg2-binary = "psycopg2_binary"
+python-slugify = "slugify"
 
 [tool.deptry.per_rule_ignores]
-DEP002 = ["gunicorn", "psycopg", "psycopg2-binary", "xesmf"]
+DEP002 = ["gunicorn", "netcdf4", "psycopg", "psycopg2-binary", "xesmf"]
 
 [tool.flit.module]
 name = "finch"
@@ -262,21 +256,25 @@ include = [
   "LICENSE",
   "Makefile",
   "README.rst",
-  "environment.yml",
-  "environment-dev.yml",
+  "docs/Makefile",
   "docs/source/_static/*.ico",
   "docs/source/_static/*.rst",
   "docs/source/_static/*.svg",
   "docs/source/_static/*.txt",
-  "docs/Makefile",
   "docs/source/conf.py",
   "docs/source/notebooks/*.ipynb",
   "docs/source/notebooks/*.rst",
-  "src/finch",
+  "environment-dev.yml",
+  "environment.yml",
+  "src/finch/**/*.cfg",
+  "src/finch/**/*.py",
+  "src/finch/**/*.yml",
   "tests/*.py",
   "tests/data/**/*.geojson",
   "tests/data/**/*.nc",
   "tests/data/**/*.zip",
+  "tests/test_data.yml",
+  "tests/test.cfg",
   "tox.toml"
 ]
 exclude = [
@@ -300,12 +298,6 @@ exclude = [
   "docs/source/output-santize.cfg",
   "docs/source/references.bib"
 ]
-
-[tool.isort]
-append_only = true
-known_first_party = "finch,_common,_utils"
-profile = "black"
-py_version = 311
 
 [tool.mypy]
 files = "."
