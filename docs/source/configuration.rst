@@ -93,3 +93,4 @@ The YAML file must consist in a mapping of dataset name to dataset configuration
 as this dataclass:
 
 .. autoclass:: finch.processes.utils.DatasetConfiguration
+    :noindex:

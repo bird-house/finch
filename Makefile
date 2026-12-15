@@ -101,6 +101,8 @@ clean-dist: clean  ## remove git ignored files and directories
 
 clean-docs: ## remove documentation artifacts
 	@echo "Removing documentation artifacts ..."
+	@-rm -f docs/source/apidoc/finch*.rst
+	@-rm -f docs/source/apidoc/modules.rst
 	$(MAKE) -C docs clean
 
 install-lint: ## install dependencies needed for linting
@@ -156,7 +158,10 @@ coverage: install-test ## check code coverage quickly with the default Python
 autodoc: install-docs clean-docs ## create sphinx-apidoc files
 	@bash -c 'sphinx-apidoc -o docs/source/apidoc --private --module-first src/finch'
 
-build-docs: autodoc ## generate Sphinx HTML documentation, including API docs
+autodoc-noindex: install-docs clean-docs ## create sphinx-apidoc files without indexing
+	@bash -c 'env SPHINX_APIDOC_OPTIONS="members,undoc-members,show-inheritance,noindex" sphinx-apidoc -o docs/source/apidoc --private --module-first src/finch'
+
+build-docs: autodoc-noindex ## generate Sphinx HTML documentation, including API docs
 	@echo "Generating docs with Sphinx ..."
 	$(MAKE) -C docs html
 
