@@ -15,7 +15,7 @@ dependencies:
   - cf_xarray >=0.9.3
   - click >=8.3.0
   - clisops >=0.16.2,!=0.18.0
-  - dask >=2023.5.1
+  - dask >=2023.5.1,<2026
   - distributed
   - fiona >=0.10
   - geopandas >=1.0
