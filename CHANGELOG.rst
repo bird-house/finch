@@ -2,15 +2,22 @@
 Changelog
 =========
 
-..
-    `Unreleased <https://github.com/bird-house/finch>`_ (latest)
-    ------------------------------------------------------------
+`Unreleased <https://github.com/bird-house/finch>`_ (latest)
+------------------------------------------------------------
 
-    Contributors:
+Contributors: Trevor James Smith (:user:`Zeitsperre`).
 
-    Changes
-    ^^^^^^^
-    * No change.
+Changes
+^^^^^^^
+* Adjust code style to use `ruff`, replacing `black` and `isort`.
+* Replace `pre-commit` with `prek`.
+* Add `polars-runtime-compat` for Docker development support.
+* Add module map to documentation (without indexing).
+* Add `sphinx-codeautolink` and `sphinx-copybutton` to documentation build.
+* Synchronize dependency pins across `pyproject.toml` and `environment*.yml` files.
+* Update `CITATION.cff` file to reflect Zenodo configuration authors.
+* Update `CHANGELOG.rst` to use hyperlinks for all version entries and support the `:user:` directive for contributors.
+* Fix various typos and grammar issues in comments, docstrings and documentation.
 
 .. _changes_0.14.0:
 
