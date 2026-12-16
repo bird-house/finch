@@ -3,12 +3,12 @@ FROM condaforge/miniforge3:26.5.3-0
 ARG DEBIAN_FRONTEND=noninteractive
 ENV PIP_ROOT_USER_ACTION=ignore
 LABEL org.opencontainers.image.authors="Birdhouse and Ouranosinc"
-LABEL org.opencontainers.image.created="2026-10-14T05:34:42Z"
+LABEL org.opencontainers.image.created="2026-12-16T18:54:30Z"
 LABEL org.opencontainers.image.description="Finch WPS"
 LABEL org.opencontainers.image.source="https://github.com/bird-house/finch"
 LABEL org.opencontainers.image.title="FinchWPS"
 LABEL org.opencontainers.image.vendor="Birdhouse"
-LABEL org.opencontainers.image.version="0.14.0"
+LABEL org.opencontainers.image.version="0.14.1-dev.0"
 
 # Specify a non-root user to run the application
 RUN useradd --create-home --shell /bin/bash --uid 1001 nonroot && mkdir -p /tmp/matplotlib && chown -R nonroot:nonroot /tmp/matplotlib
