@@ -6,7 +6,12 @@ from urllib.parse import urlparse
 
 import geopandas as gpd
 from clisops.core.average import average_shape
-from clisops.core.subset import subset_bbox, subset_gridpoint, subset_shape, subset_time
+from clisops.core.subset import (
+    subset_bbox,
+    subset_gridpoint,
+    subset_shape,
+    subset_time,
+)
 from pywps import ComplexInput, Process
 from pywps.app.exceptions import ProcessError
 
@@ -44,7 +49,9 @@ def make_subset_file_name(resource, kind: str = "sub"):
 
 
 def finch_subset_gridpoint(
-    process: Process, netcdf_inputs: list[ComplexInput], request_inputs: RequestInputs
+    process: Process,
+    netcdf_inputs: list[ComplexInput],
+    request_inputs: RequestInputs,
 ) -> list[Path]:
     """
     Parse wps `request_inputs` based on their name and subset `netcdf_inputs`.
@@ -90,7 +97,10 @@ def finch_subset_gridpoint(
             count += 1
             write_log(
                 process,
-                f"Subsetting file {count} of {n_files} ({getattr(resource, resource.prop)})",
+                (
+                    f"Subsetting file {count} of {n_files} "
+                    f"({getattr(resource, resource.prop)})"
+                ),
                 subtask_percentage=(count - 1) * 100 // n_files,
             )
 
@@ -127,7 +137,9 @@ def finch_subset_gridpoint(
 
 
 def finch_subset_bbox(
-    process: Process, netcdf_inputs: list[ComplexInput], request_inputs: RequestInputs
+    process: Process,
+    netcdf_inputs: list[ComplexInput],
+    request_inputs: RequestInputs,
 ) -> list[Path]:
     """
     Parse wps `request_inputs` based on their name and subset `netcdf_inputs`.
@@ -170,7 +182,10 @@ def finch_subset_bbox(
             count += 1
             write_log(
                 process,
-                f"Subsetting file {count} of {n_files} ({getattr(resource, resource.prop)})",
+                (
+                    f"Subsetting file {count} of {n_files} "
+                    f"({getattr(resource, resource.prop)})"
+                ),
                 subtask_percentage=(count - 1) * 100 // n_files,
             )
 
@@ -266,7 +281,9 @@ def finch_average_shape(
         # if not subsetting by time, it's not necessary to decode times
         time_subset = start_date is not None or end_date is not None
         dataset = try_opendap(
-            resource, decode_times=time_subset, chunk_dims=["time", "realization"]
+            resource,
+            decode_times=time_subset,
+            chunk_dims=["time", "realization"],
         )
 
         count += 1
@@ -336,7 +353,10 @@ def finch_subset_shape(
             count += 1
             write_log(
                 process,
-                f"Subsetting file {count} of {n_files} ({getattr(resource, resource.prop)})",
+                (
+                    f"Subsetting file {count} of {n_files} "
+                    f"({getattr(resource, resource.prop)})"
+                ),
                 subtask_percentage=(count - 1) * 100 // n_files,
             )
 

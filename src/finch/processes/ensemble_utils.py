@@ -19,13 +19,21 @@ from pywps.app.exceptions import ProcessError
 from pywps.exceptions import InvalidParameterValue
 from siphon.catalog import TDSCatalog
 from xclim import ensembles
-from xclim.core.calendar import days_since_to_doy, doy_to_days_since, percentile_doy
+from xclim.core.calendar import (
+    days_since_to_doy,
+    doy_to_days_since,
+    percentile_doy,
+)
 from xclim.core.indicator import Indicator
 from xclim.indicators.convert import mean_temperature_from_max_and_min
 from xscen.aggregate import climatological_op, compute_deltas, spatial_mean
 
 from . import wpsio
-from .subset import finch_subset_bbox, finch_subset_gridpoint, finch_subset_shape
+from .subset import (
+    finch_subset_bbox,
+    finch_subset_gridpoint,
+    finch_subset_shape,
+)
 from .utils import (
     DatasetConfiguration,
     PywpsInput,
@@ -67,8 +75,16 @@ variable_computations = {
         "args": ["perc_tasmin"],
         "function": _percentile_doy,
     },
-    "tas_per": {"inputs": ["tas"], "args": ["perc_tas"], "function": _percentile_doy},
-    "pr_per": {"inputs": ["pr"], "args": ["perc_pr"], "function": _percentile_doy},
+    "tas_per": {
+        "inputs": ["tas"],
+        "args": ["perc_tas"],
+        "function": _percentile_doy,
+    },
+    "pr_per": {
+        "inputs": ["pr"],
+        "args": ["perc_pr"],
+        "function": _percentile_doy,
+    },
 }
 
 
@@ -191,7 +207,10 @@ def get_datasets(
     models: list[str] | None = None,
 ) -> list[PywpsInput]:
     """
-    Parse a directory to find files and filters the list to return only the needed ones, as resource inputs.
+    Get Datasets.
+
+    Parse a directory to find files and filters the list to
+    return only the needed ones, as resource inputs.
 
     Parameters
     ----------
@@ -246,7 +265,7 @@ def make_output_filename(
     """
     Return a filename for the process's output, depending on its inputs.
 
-    The scenario part of the filename can be overriden.
+    The scenario part of the filename can be overridden.
     """
     if scenario is None:
         scenario = single_input_or_none(inputs, "scenario")
@@ -306,7 +325,11 @@ def uses_accepted_netcdf_variables(
 def make_indicator_inputs(
     indicator: Indicator, wps_inputs: RequestInputs, files_list: list[Path]
 ) -> list[RequestInputs]:
-    """From a list of files, make a list of inputs used to call the given xclim indicator."""
+    """
+    Make Indicator Inputs.
+
+    From a list of files, make a list of inputs used to call the given xclim indicator.
+    """
     required_netcdf_args = set(iter_xc_variables(indicator))
 
     input_list = []
@@ -372,7 +395,9 @@ def make_ensemble(  # noqa: D103
     min_members: int | None = None,
 ) -> None:
     ensemble = ensembles.create_ensemble(
-        files, realizations=[file.stem for file in files], decode_timedelta=False
+        files,
+        realizations=[file.stem for file in files],
+        decode_timedelta=False,
     )
     # make sure we have data starting in 1950
     ensemble = ensemble.sel(time=(ensemble.time.dt.year >= 1950))
@@ -380,8 +405,9 @@ def make_ensemble(  # noqa: D103
     if ensemble.lon.size == 1 and ensemble.lat.size == 1 and spatavg:
         ensemble.attrs["history"] = (
             f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] "
-            f"spatial average flag is set to True but will be skipped as dataset contains a "
-            f"single point\n{ensemble.attrs.get('history', '')}"
+            "spatial average flag is set to True but will "
+            "be skipped as dataset contains a single point\n"
+            f"{ensemble.attrs.get('history', '')}"
         )
         spatavg = False
 
@@ -397,7 +423,10 @@ def make_ensemble(  # noqa: D103
         last_yr = ensemble.time.dt.year.max().values
         try:
             if len(range(int(first_yr), int(last_yr) + 1)) < 30:
-                msg = "input dataset has insufficient number of years to apply temporal averaging"
+                msg = (
+                    "input dataset has insufficient number "
+                    "of years to apply temporal averaging"
+                )
                 raise ValueError(msg)
         except ValueError as err:
             LOGGER.error(err)
@@ -414,7 +443,6 @@ def make_ensemble(  # noqa: D103
         dslist = [ensemble]
         for hori in ["1971-2000", "1981-2010", "1991-2020"]:
             if hori in ensemble.horizon:
-
                 dslist.extend([compute_deltas(ds=ensemble, reference_horizon=hori)])
 
         if len(dslist) > 1:
@@ -447,7 +475,7 @@ def make_ensemble(  # noqa: D103
             ensemble_percentiles[v] = days_since_to_doy(ensemble_percentiles[v])
 
     # Depending on the datasets, I've found that writing the netcdf could hang
-    # if the dataset was not loaded explicitely previously... Not sure why.
+    # if the dataset was not loaded explicitly previously... Not sure why.
     # The datasets should be pretty small when computing the ensembles, so this is
     # a best effort at working around what looks like a bug in either xclim or xarray.
     # The xarray documentation mentions: 'this method can be necessary when working
@@ -464,7 +492,11 @@ def compute_intermediate_variables(
     workdir: Path,
     request_inputs,
 ) -> list[Path]:
-    """Compute netcdf datasets from a list of required variable names and existing files."""
+    """
+    Compute Intermediate Variables.
+
+    Compute netcdf datasets from a list of required variable names and existing files.
+    """
     output_files_list = []
     file_groups = make_file_groups(files_list, variables)
     for group in file_groups:
@@ -492,9 +524,7 @@ def compute_intermediate_variables(
                 if all(i in group for i in input_names) and all(
                     a in request_inputs for a in arg_names
                 ):
-                    inputs = [
-                        xr.open_dataset(group[name])[name] for name in input_names
-                    ]
+                    inputs = [xr.open_dataset(group[name])[name] for name in input_names]
                     args = [
                         single_input_or_none(request_inputs, name) for name in arg_names
                     ]
@@ -512,7 +542,7 @@ def compute_intermediate_variables(
                     break
             else:
                 raise RuntimeError(
-                    f"Cant compute intermediate variables {variables_to_compute}"
+                    f"Can't compute intermediate variables {variables_to_compute}"
                 )
 
     return output_files_list
@@ -584,13 +614,15 @@ def ensemble_common_handler(  # noqa: C901,D103
     ):
         raise InvalidParameterValue(
             f"Invalid models or model list for dataset {dataset_name}. "
-            f"Should be in {dataset.allowed_values['model']} + {list(dataset.model_lists.keys())}"
+            f"Should be in {dataset.allowed_values['model']} + "
+            f"{list(dataset.model_lists.keys())}"
         )
     if extra_variables:
         raise InvalidParameterValue(
-            f"The {process.xci.identifier} indicator cannot be used with dataset {dataset_name}"
-            f" because it does not provide the variables {extra_variables} or doesn't provide "
-            "the variable that could be used to compute those."
+            f"The {process.xci.identifier} indicator cannot be used with dataset "
+            f"{dataset_name} because it does not provide the variables "
+            f"{extra_variables} or doesn't provide the variable that could "
+            "be used to compute those."
         )
 
     convert_to_csv = request.inputs["output_format"][0].data == "csv"
@@ -647,7 +679,8 @@ def ensemble_common_handler(  # noqa: C901,D103
         )
     )
     for scenario in scenarios:
-        # Ensure no file name conflicts (i.e. if the scenario doesn't appear in the base filename)
+        # Ensure no file name conflicts
+        # (i.e. if the scenario doesn't appear in the base filename)
         work_dir = base_work_dir / scenario
         work_dir.mkdir(exist_ok=True)
         process.set_workdir(str(work_dir))
@@ -663,7 +696,8 @@ def ensemble_common_handler(  # noqa: C901,D103
 
         if len(netcdf_inputs) == 0:
             raise ValueError(
-                f"No netCDF files were selected with filters {scenario=}, {models=} and variables={source_variables}"
+                "No NetCDF files were selected with filters "
+                f"{scenario=}, {models=} and variables={source_variables}"
             )
 
         write_log(process, f"Running subset scen={scenario}", process_step="subset")
@@ -689,7 +723,9 @@ def ensemble_common_handler(  # noqa: C901,D103
 
         print(subsetted_intermediate_files, file=sys.stderr)
         input_groups = make_indicator_inputs(
-            process.xci, request_inputs_not_datasets, subsetted_intermediate_files
+            process.xci,
+            request_inputs_not_datasets,
+            subsetted_intermediate_files,
         )
         n_groups = len(input_groups)
 
@@ -732,11 +768,10 @@ def ensemble_common_handler(  # noqa: C901,D103
     process.set_workdir(str(base_work_dir))
 
     if "realization" in ensembles[0].dims and len(scenarios) > 1:
-        # For non-reducing calls with multiple scenarios, remove the scenario information from the member name.
+        # For non-reducing calls with multiple scenarios,
+        # remove the scenario information from the member name.
         for scen, ds in zip(scenarios, ensembles):
-            ds["realization"] = [
-                real.replace(scen, "") for real in ds.realization.values
-            ]
+            ds["realization"] = [real.replace(scen, "") for real in ds.realization.values]
 
     ensemble = xr.concat(
         ensembles,
@@ -765,9 +800,7 @@ def ensemble_common_handler(  # noqa: C901,D103
         if prec is not None:
             for v in df:
                 if v not in dims and is_numeric_dtype(df[v]):
-                    df[v] = df[v].map(
-                        lambda x: f"{x:.{prec}f}" if not pd.isna(x) else ""
-                    )
+                    df[v] = df[v].map(lambda x: f"{x:.{prec}f}" if not pd.isna(x) else "")
 
         df.to_csv(ensemble_csv)
 

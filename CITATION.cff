@@ -1,0 +1,71 @@
+# This CITATION.cff file was generated with cffinit and templated with cookiecutter.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: "1.2.0"
+title: "Finch"
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: "software"
+authors:
+  - given-names: 'Pascal'
+    family-names: 'Bourgault'
+    affiliation: 'Ouranos'
+    email: 'bourgault.pascal@ouranos.ca'
+    orcid: "https://orcid.org/0000-0003-1192-0403"
+  - given-names: 'David'
+    family-names: 'Caron'
+  - given-names: 'David'
+    family-names: 'Huard'
+    affiliation: 'Ouranos'
+    email: 'huard.david@ouranos.ca'
+    orcid: "https://orcid.org/0000-0003-0311-5498"
+  - given-names: 'Tuan Long'
+    family-names: 'Vu'
+    affiliation: 'Ouranos'
+    email: 'vu.long@ouranos.ca'
+  - given-names: 'Trevor James'
+    family-names: 'Smith'
+    affiliation: 'Ouranos'
+    email: 'smith.trevorj@ouranos.ca'
+    orcid: "https://orcid.org/0000-0001-5393-8359"
+  - given-names: 'Mathieu'
+    family-names: 'Provencher'
+  - given-names: 'Louis-David'
+    family-names: 'Perron'
+  - given-names: 'Travis'
+    family-names: 'Logan'
+    affiliation: 'Ouranos'
+    email: 'logan.travis@ouranos.ca'
+    orcid: "https://orcid.org/0000-0002-2212-9580"
+  - given-names: 'Carsten'
+    family-names: 'Ehbrecht'
+    email: 'ehbrecht@dkrz.de'
+  - given-names: 'Christian'
+    family-names: 'Jauvin'
+    orcid: "https://orcid.org/0000-0002-2257-5636"
+  - given-names: 'Francis'
+    family-names: 'Charette-Migneault'
+    email: 'francis.charette-migneault@luqia.ca'
+    orcid: "https://orcid.org/0000-0003-4862-3349"
+contact:
+  - given-names: 'David'
+    family-names: 'Huard'
+    affiliation: 'Ouranos'
+    email: 'huard.david@ouranos.ca'
+    orcid: "https://orcid.org/0000-0003-0311-5498"
+  - given-names: 'Pascal'
+    family-names: 'Bourgault'
+    affiliation: 'Ouranos'
+    email: 'bourgault.pascal@ouranos.ca'
+    orcid: "https://orcid.org/0000-0003-1192-0403"
+  - given-names: 'Trevor James'
+    family-names: 'Smith'
+    affiliation: 'Ouranos'
+    email: 'smith.trevorj@ouranos.ca'
+    orcid: "https://orcid.org/0000-0001-5393-8359"
+repository-code: "https://github.com/bird-house/finch"
+# doi: "ADD-THIS-INFORMATION-LATER/zenodo.XYZ"
+abstract: "A Web Processing Service for Climate Indicators."
+license: "Apache-2.0"
+version: "0.14.0"

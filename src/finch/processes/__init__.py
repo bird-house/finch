@@ -5,7 +5,11 @@ from pywps.configuration import get_config_value
 from xclim.core.indicator import registry as xclim_registry
 
 from .ensemble_utils import uses_accepted_netcdf_variables
-from .utils import get_available_variables, get_datasets_config, get_virtual_modules
+from .utils import (
+    get_available_variables,
+    get_datasets_config,
+    get_virtual_modules,
+)
 from .wps_base import make_xclim_indicator_process
 from .wps_ensemble_indices_bbox import XclimEnsembleBboxBase
 from .wps_ensemble_indices_point import XclimEnsembleGridPointBase
@@ -26,7 +30,11 @@ logger.disabled = False
 
 
 def get_indicators(realms=["atmos"], exclude=()):
-    """For all modules or classes listed, return the children that are instances of registered Indicator classes.
+    """
+    Get Indicators.
+
+    For all modules or classes listed, return the children
+    that are instances of registered Indicator classes.
 
     module : A xclim module.
     """
@@ -100,9 +108,7 @@ def get_processes():
     for ind in indicators:
         suffix = "_Indicator_Process"
         base_class = XclimIndicatorBase
-        processes.append(
-            make_xclim_indicator_process(ind, suffix, base_class=base_class)
-        )
+        processes.append(make_xclim_indicator_process(ind, suffix, base_class=base_class))
 
     # Statistical downscaling and bias adjustment
     processes += [EmpiricalQuantileMappingProcess()]
@@ -111,24 +117,18 @@ def get_processes():
     for ind in ensemble_indicators:
         suffix = "_Ensemble_GridPoint_Process"
         base_class = XclimEnsembleGridPointBase
-        processes.append(
-            make_xclim_indicator_process(ind, suffix, base_class=base_class)
-        )
+        processes.append(make_xclim_indicator_process(ind, suffix, base_class=base_class))
 
     # ensemble with bbox subset
     for ind in ensemble_indicators:
         suffix = "_Ensemble_Bbox_Process"
         base_class = XclimEnsembleBboxBase
-        processes.append(
-            make_xclim_indicator_process(ind, suffix, base_class=base_class)
-        )
+        processes.append(make_xclim_indicator_process(ind, suffix, base_class=base_class))
     # ensemble with polygon subset
     for ind in ensemble_indicators:
         suffix = "_Ensemble_Polygon_Process"
         base_class = XclimEnsemblePolygonBase
-        processes.append(
-            make_xclim_indicator_process(ind, suffix, base_class=base_class)
-        )
+        processes.append(make_xclim_indicator_process(ind, suffix, base_class=base_class))
 
     if ensemble_indicators:
         processes += [

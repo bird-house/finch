@@ -8,7 +8,7 @@ Finch
 +----------------------------+-----------------------------------------------------+
 | Open Source                | |license| |fossa| |zenodo|                          |
 +----------------------------+-----------------------------------------------------+
-| Coding Standards           | |ruff| |pre-commit|                                 |
+| Coding Standards           | |ruff| |prek| |pre-commit-ci| |zizmor|              |
 +----------------------------+-----------------------------------------------------+
 | Development Status         | |status| |build|                                    |
 +----------------------------+-----------------------------------------------------+
@@ -79,9 +79,13 @@ This package was created with Cookiecutter_ and the `bird-house/cookiecutter-bir
         :target: https://pypi.python.org/pypi/birdhouse-finch
         :alt: Python Package Index Build
 
-.. |pre-commit| image:: https://results.pre-commit.ci/badge/github/bird-house/finch/main.svg
+.. |pre-commit-ci| image:: https://results.pre-commit.ci/badge/github/bird-house/finch/main.svg
         :target: https://results.pre-commit.ci/latest/github/bird-house/finch/main
         :alt: pre-commit.ci status
+
+.. |prek| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/j178/prek/master/docs/assets/badge-v0.json
+        :target: https://github.com/j178/prek
+        :alt: prek
 
 .. |ruff| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
         :target: https://github.com/astral-sh/ruff
@@ -98,3 +102,7 @@ This package was created with Cookiecutter_ and the `bird-house/cookiecutter-bir
 .. |zenodo| image:: https://zenodo.org/badge/DOI/10.5281/zenodo.3471632.svg
         :target: https://doi.org/10.5281/zenodo.3471632
         :alt: Zenodo DOI
+
+.. |zizmor| image:: https://img.shields.io/badge/%F0%9F%8C%88-zizmor-white?labelColor=white
+        :target: https://zizmor.sh/
+        :alt: zizmor

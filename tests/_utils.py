@@ -30,7 +30,12 @@ def wps_literal_input(identifier, value):  # noqa: D103
 
 
 def execute_process(client, identifier, inputs, output_names=("output",)) -> list:
-    """Execute a process using the test client, and return the 'output_netcdf' output as an xarray.Dataset."""
+    """
+    Execute process.
+
+    Execute a process using the test client, and return the
+    'output_netcdf' output as an xarray.Dataset.
+    """
     request_doc = WPS.Execute(
         OWS.Identifier(identifier), WPS.DataInputs(*inputs), version="1.0.0"
     )
